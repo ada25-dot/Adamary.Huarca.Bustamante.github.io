@@ -1,0 +1,389 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Biografía Personal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #F9F5F0;
+            color: #5D4037;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Encabezado con foto y descripción */
+        .header-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #E8D5C4 0%, #F3E9E0 100%);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .profile-container {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .profile-pic {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #D7B19D;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .profile-title {
+            font-size: 2.2rem;
+            color: #795548;
+            margin-bottom: 10px;
+        }
+
+        .profile-description {
+            max-width: 700px;
+            font-size: 1.1rem;
+            color: #6D4C41;
+            background-color: rgba(255, 255, 255, 0.7);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+            line-height: 1.7;
+        }
+
+        /* Secciones */
+        .section {
+            background-color: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+        }
+
+        .section h2 {
+            color: #795548;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #E8D5C4;
+            display: flex;
+            align-items: center;
+        }
+
+        .section h2 i {
+            margin-right: 10px;
+            color: #A1887F;
+        }
+
+        /* Botones y enlaces */
+        .links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            background-color: #A1887F;
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .btn:hover {
+            background-color: #8D6E63;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 8px rgba(0,0,0,0.15);
+        }
+
+        .btn i {
+            margin-right: 8px;
+        }
+
+        /* Cursos */
+        .courses {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .course {
+            background-color: #F9F5F0;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #D7B19D;
+            transition: all 0.3s ease;
+        }
+
+        .course:hover {
+            background-color: #F3E9E0;
+            transform: translateX(5px);
+        }
+
+        .course h3 {
+            color: #5D4037;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .course p {
+            color: #6D4C41;
+        }
+
+        .course a {
+            color: #8D6E63;
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+        }
+
+        .course a:hover {
+            color: #5D4037;
+            text-decoration: underline;
+        }
+
+        .course a i {
+            margin-right: 5px;
+        }
+
+        /* Compañeros */
+        .companions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .companion-link {
+            display: inline-flex;
+            align-items: center;
+            background-color: #F9F5F0;
+            color: #5D4037;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 30px;
+            border: 1px solid #E8D5C4;
+            transition: all 0.3s ease;
+        }
+
+        .companion-link:hover {
+            background-color: #E8D5C4;
+            color: #5D4037;
+            transform: translateY(-3px);
+        }
+
+        .companion-link i {
+            margin-right: 8px;
+            color: #A1887F;
+        }
+
+        /* Contacto */
+        .contact {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            display: inline-flex;
+            align-items: center;
+            background-color: #F9F5F0;
+            color: #5D4037;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 30px;
+            border: 1px solid #E8D5C4;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .contact-link:hover {
+            background-color: #E8D5C4;
+            color: #5D4037;
+            transform: translateY(-3px);
+        }
+
+        .contact-link i {
+            margin-right: 10px;
+            color: #A1887F;
+            font-size: 1.2rem;
+        }
+
+        /* Pie de página */
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #E8D5C4;
+            color: #8D6E63;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .links, .contact {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn, .contact-link {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .courses {
+                grid-template-columns: 1fr;
+            }
+            
+            .profile-pic {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .profile-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Encabezado con foto y descripción -->
+        <section class="header-section">
+            <div class="profile-container">
+                <img src="mi-foto.jpg" alt="Mi foto de perfil" class="profile-pic">
+            </div>
+            <h1 class="profile-title">ADAMARY GABRIELA HUARCA BUSTAMANTE </h1>
+            <p class="profile-description">
+                Hola, soy Adamary, estudiante de la Escuela de Administración de Negocios en la Universidad Católica San Pablo. 
+                Me interesa el Area de Marketing, el funcionamiento de las empresas, ambiente laboral y el desarrollo personal. 
+                Este espacio lo he creado para compartir ideas y aprendizajes que puedan inspirar a otros.
+            </p>
+        </section>
+
+        <!-- Información académica -->
+        <section class="section">
+            <h2><i class="fas fa-graduation-cap"></i> Formación Académica</h2>
+            <p>Actualmente estoy cursando mis estudios superiores en las siguientes instituciones:</p>
+            
+            <div class="links">
+                <a href="https://ucsp.edu.pe/" target="_blank" class="btn">
+                    <i class="fas fa-university"></i> Universidad Catolica San Pablo  
+                </a>
+                <a href="https://ucsp.edu.pe/carreras/administracion-negocios/" target="_blank" class="btn">
+                    <i class="fas fa-book"></i> Administracion de Negocios 
+                </a>
+            </div>
+        </section>
+
+        <!-- Cursos cursados -->
+        <section class="section">
+            <h2><i class="fas fa-book-open"></i> Cursos Cursados</h2>
+            <div class="courses">
+                <div class="course">
+                    <h3>ESTADÍSTICA Y PROBABILIDADES</h3>
+                    <p>Profesor: Rolando Linares Delgado <a href="https://linkedin.com/in/profesor1" target="_blank">
+                        <i class="fab fa-linkedin"></i> rlinaresd@ucsp.edu.pe
+                    </a></p>
+                </div>
+                <div class="course">
+                    <h3>COSTO Y PLANEAMIENTO PRESUPUESTAL</h3>
+                    <p>Profesor:Julio Cesar Lizarraga Zegarra <a href="https://www.linkedin.com/in/julio-c%C3%A9sar-liz%C3%A1rraga-zegarra-01524289?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank">
+                        <i class="fab fa-linkedin"></i> linkedin 
+                    </a></p>
+                </div>
+                <div class="course">
+                    <h3>DESARROLLO DE HABILIDADES DE NEGOCIACIÓN</h3>
+                    <p>Profesor: Martin Quintanilla <a href="https://www.linkedin.com/in/mart%C3%ADn-quintanilla-18a030127?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank">
+                        <i class="fab fa-linkedin"></i> linkelin 
+                    </a></p>
+                </div>
+                <div class="course">
+                    <h3>ANÁLISIS, DISEÑO Y GESTIÓN DE PROCESOS</h3>
+                    <p>Profesor:Alfredo Mauricio Salinas Salas <a href="https://www.linkedin.com/in/alfredo-salinas-49a994151?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank">
+                        <i class="fab fa-linkedin"></i> linkedin 
+                    </a></p>
+                </div>
+                <div class="course">
+                    <h3>CÁLCULO EN UNA VARIABLE</h3>
+                    <p>Profesor:  Rosa Elena Arpita Deza<a href="https://linkedin.com/in/profesor5" target="_blank">
+                        <i class="fab fa-linkedin"></i> rearpita@ucsp.edu.pe
+                    </a></p>
+                </div>
+                <div class="course">
+                    <h3>INTRODUCCIÓN A CIENCIA DE LA COMPUTACIÓN</h3>
+                    <p>Profesor: Ernesto Cuadros Vargas <a href="https://www.linkedin.com/in/ecuadrosv?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank">
+                        <i class="fab fa-linkedin"></i> linkedin 
+                    </a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Compañeros -->
+        <section class="section">
+            <h2><i class="fas fa-users"></i> Compañeros</h2>
+            <div class="companions">
+                <a href="https://www.linkedin.com/in/nikol-macedo-valdez-9736b1385?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="companion-link">
+                    <i class="fab fa-linkedin"></i> Nikol Macedo Valdez 
+                </a>
+                <a href="https://www.linkedin.com/in/chaska-candia-ochoa-277079386?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="companion-link">
+                    <i class="fab fa-linkedin"></i> Chaska Candia Ochoa 
+                </a>
+                <a href="https://www.linkedin.com/in/marilyn-shiomara-deza-ccama-b7a191335?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="companion-link">
+                    <i class="fab fa-linkedin"></i> Marilyn Deza Ccama 
+                </a>
+                <a href="https://www.linkedin.com/in/traicy-pacco-colque-01469b386?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" class="companion-link">
+                    <i class="fab fa-linkedin"></i> Traicy Pacco Colque
+                </a>
+            </div>
+        </section>
+
+        <!-- Contacto -->
+        <section class="section">
+            <h2><i class="fas fa-envelope"></i> Contacto</h2>
+            <div class="contact">
+                <a href="https://www.linkedin.com/in/adamary-gabriela-huarca-bustamante-860b61385?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="contact-link">
+                    <i class="fab fa-linkedin"></i> Mi LinkedIn
+                </a>
+                <a href="huarcabustaa@gmail.com" class="contact-link">
+                    <i class="fas fa-envelope"></i> huarcabustaa@gmail.com
+                </a>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2025 Mi Biografía Personal. Adamary Gabriela Huarca Bustamante .</p>
+        </footer>
+    </div>
+</body>
+</html>
